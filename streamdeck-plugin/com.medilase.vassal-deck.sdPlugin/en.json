@@ -1,0 +1,91 @@
+{
+  "Name": "Vassal Deck",
+  "Description": "Drive Vassal, the wargame and board game engine, from your Stream Deck: module buttons, turn and phase, dice, properties, maps, log. Requires the free VassalDeck.vmdx extension (installable from any key's settings).",
+  "com.medilase.vassal-deck.button": {
+    "Name": "Vassal button",
+    "Tooltip": "Press a Vassal toolbar button (chosen, or filled in automatically)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Browse the module's buttons",
+        "Push": "Press the button",
+        "Touch": "Press the button"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.turn": {
+    "Name": "Turn",
+    "Tooltip": "Show the turn and phase; next / previous phase",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Next / previous phase",
+        "Push": "Open the turn window",
+        "Touch": "Open the turn window"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.property": {
+    "Name": "Property",
+    "Tooltip": "Show and change a global property (victory points, weather…)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Add / remove the step",
+        "Push": "Same as the key",
+        "Touch": "Same as the key"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.dice": {
+    "Name": "Dice",
+    "Tooltip": "Roll one of the module's dice buttons and show the result",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Choose the dice",
+        "Push": "Roll",
+        "Touch": "Roll"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.command": {
+    "Name": "Command",
+    "Tooltip": "Send a Named Command or a keyboard shortcut to the module",
+    "Encoder": {
+      "TriggerDescription": {
+        "Push": "Send the command",
+        "Touch": "Send the command"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.map": {
+    "Name": "Map",
+    "Tooltip": "Zoom and scroll a map",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Zoom (or scroll)",
+        "Push": "Switch zoom / horizontal / vertical",
+        "Touch": "Switch zoom / horizontal / vertical"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.game": {
+    "Name": "Game",
+    "Tooltip": "Undo, step forward, save, pages of buttons, notes",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Left: undo · right: step forward",
+        "Push": "Save the game",
+        "Touch": "Save the game"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.log": {
+    "Name": "Log",
+    "Tooltip": "Show the last lines of Vassal's chat log (rolls, reports)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Scroll the log",
+        "Push": "Back to the latest line",
+        "Touch": "Back to the latest line"
+      }
+    }
+  }
+}

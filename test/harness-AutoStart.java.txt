@@ -1,0 +1,87 @@
+package testharness;
+
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Window;
+import javax.swing.AbstractButton;
+import javax.swing.JDialog;
+import javax.swing.Timer;
+import VASSAL.build.GameModule;
+import VASSAL.build.module.Plugin;
+
+/** Banc d'essai : ferme l'assistant, démarre une nouvelle partie et valide le choix du camp */
+public class AutoStart extends Plugin {
+  @Override
+  public void init() {
+    final Timer clicker = new Timer(700, e -> {
+      for (Window w : Window.getWindows()) {
+        if (w instanceof JDialog && w.isShowing()) {
+          final String title = ((JDialog) w).getTitle();
+          if (title != null && title.contains("Vassal Deck")) continue;
+          if (!click(w, "Finish") && !click(w, "Terminer") && !click(w, "OK")) click(w, "No");
+        }
+      }
+    });
+    clicker.start();
+    final Timer t = new Timer(2500, e -> {
+      final GameModule g = GameModule.getGameModule();
+      g.getPlayerWindow().setVisible(true);
+      g.getPrefs().setValue("RealName", "Paul");
+      g.getPrefs().setValue("SecretName", "test");
+      if (!g.getGameState().isGameStarted()) g.getGameState().setup(true);
+      System.err.println("TESTHARNESS: game started=" + g.getGameState().isGameStarted());
+    });
+    t.setRepeats(false);
+    t.start();
+    // ouvre la fenêtre Vassal Deck (pastille de la barre d'outils) pour la capturer
+    final Timer open = new Timer(Integer.getInteger("harness.dialogAt", 30000), e -> {
+      for (Window w : Window.getWindows()) {
+        if (w.isShowing()) clickNamed(w, "vassalDeckStatus");
+      }
+    });
+    open.setRepeats(false);
+    open.start();
+    final Timer dbg = new Timer(Integer.getInteger("harness.dialogAt", 30000) + 2000, e -> {
+      for (Window w : Window.getWindows()) {
+        String title = w instanceof JDialog ? ((JDialog) w).getTitle() : w instanceof java.awt.Frame ? ((java.awt.Frame) w).getTitle() : w.getClass().getSimpleName();
+        System.err.println("DEBUGWIN " + title + " showing=" + w.isShowing() + " bounds=" + w.getBounds());
+        if (title != null && title.contains("Vassal Deck") && w.isShowing()) {
+          try {
+            final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w.getWidth(), w.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+            final java.awt.Graphics2D g2 = img.createGraphics();
+            ((JDialog) w).getRootPane().paint(g2);
+            g2.dispose();
+            javax.imageio.ImageIO.write(img, "png", new java.io.File(System.getProperty("user.home"), "dialog.png"));
+          }
+          catch (Exception ex) {
+            ex.printStackTrace();
+          }
+        }
+      }
+    });
+    dbg.setRepeats(false);
+    dbg.start();
+  }
+
+  private static boolean clickNamed(Container c, String name) {
+    for (Component comp : c.getComponents()) {
+      if (comp instanceof AbstractButton && name.equals(comp.getName())) {
+        ((AbstractButton) comp).doClick();
+        return true;
+      }
+      if (comp instanceof Container && clickNamed((Container) comp, name)) return true;
+    }
+    return false;
+  }
+
+  private static boolean click(Container c, String text) {
+    for (Component comp : c.getComponents()) {
+      if (comp instanceof AbstractButton && text.equals(((AbstractButton) comp).getText()) && comp.isEnabled()) {
+        ((AbstractButton) comp).doClick();
+        return true;
+      }
+      if (comp instanceof Container && click((Container) comp, text)) return true;
+    }
+    return false;
+  }
+}

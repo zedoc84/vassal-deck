@@ -1,0 +1,306 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Vassal Deck",
+	"Version": "1.0.0.0",
+	"Author": "Medilase",
+	"URL": "https://github.com/zedoc84/vassal-deck",
+	"Description": "Drive Vassal, the wargame and board game engine, from your Stream Deck: module buttons, turn and phase, dice, properties, maps, log. Requires the free VassalDeck.vmdx extension (installable from any key's settings).",
+	"UUID": "com.medilase.vassal-deck",
+	"Category": "Vassal Deck",
+	"CategoryIcon": "imgs/plugin/category",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"PropertyInspectorPath": "ui/pi.html",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "6.9"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "20"
+	},
+	"Actions": [
+		{
+			"UUID": "com.medilase.vassal-deck.button",
+			"Name": "Vassal button",
+			"Tooltip": "Press a Vassal toolbar button (chosen, or filled in automatically)",
+			"Icon": "imgs/actions/button",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/button",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/button",
+				"TriggerDescription": {
+					"Rotate": "Browse the module's buttons",
+					"Push": "Press the button",
+					"Touch": "Press the button"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.turn",
+			"Name": "Turn",
+			"Tooltip": "Show the turn and phase; next / previous phase",
+			"Icon": "imgs/actions/turn",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/turn",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/turn",
+				"TriggerDescription": {
+					"Rotate": "Next / previous phase",
+					"Push": "Open the turn window",
+					"Touch": "Open the turn window"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.property",
+			"Name": "Property",
+			"Tooltip": "Show and change a global property (victory points, weather…)",
+			"Icon": "imgs/actions/property",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/property",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/property",
+				"TriggerDescription": {
+					"Rotate": "Add / remove the step",
+					"Push": "Same as the key",
+					"Touch": "Same as the key"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.dice",
+			"Name": "Dice",
+			"Tooltip": "Roll one of the module's dice buttons and show the result",
+			"Icon": "imgs/actions/dice",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/dice",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/dice",
+				"TriggerDescription": {
+					"Rotate": "Choose the dice",
+					"Push": "Roll",
+					"Touch": "Roll"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.command",
+			"Name": "Command",
+			"Tooltip": "Send a Named Command or a keyboard shortcut to the module",
+			"Icon": "imgs/actions/command",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/command",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/command",
+				"TriggerDescription": {
+					"Push": "Send the command",
+					"Touch": "Send the command"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.map",
+			"Name": "Map",
+			"Tooltip": "Zoom and scroll a map",
+			"Icon": "imgs/actions/map",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/keys/map",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/map",
+				"TriggerDescription": {
+					"Rotate": "Zoom (or scroll)",
+					"Push": "Switch zoom / horizontal / vertical",
+					"Touch": "Switch zoom / horizontal / vertical"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.game",
+			"Name": "Game",
+			"Tooltip": "Undo, step forward, save, pages of buttons, notes",
+			"Icon": "imgs/actions/game",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/game",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/game",
+				"TriggerDescription": {
+					"Rotate": "Left: undo · right: step forward",
+					"Push": "Save the game",
+					"Touch": "Save the game"
+				}
+			}
+		},
+		{
+			"UUID": "com.medilase.vassal-deck.log",
+			"Name": "Log",
+			"Tooltip": "Show the last lines of Vassal's chat log (rolls, reports)",
+			"Icon": "imgs/actions/log",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/keys/log",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/keys/log",
+				"TriggerDescription": {
+					"Rotate": "Scroll the log",
+					"Push": "Back to the latest line",
+					"Touch": "Back to the latest line"
+				}
+			}
+		}
+	],
+	"Profiles": [
+		{
+			"Name": "profiles/vassal-deck-15",
+			"DeviceType": 0,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-mini",
+			"DeviceType": 1,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-xl",
+			"DeviceType": 2,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-plus",
+			"DeviceType": 7,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-neo",
+			"DeviceType": 9,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-plusxl",
+			"DeviceType": 13,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-mobile",
+			"DeviceType": 3,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		},
+		{
+			"Name": "profiles/vassal-deck-vsd",
+			"DeviceType": 11,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		}
+	]
+}

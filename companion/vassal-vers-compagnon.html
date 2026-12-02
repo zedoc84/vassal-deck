@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vassal → Compagnon de wargame</title>
+<style>
+:root {
+	--bg: #14181f; --panel: #1c222b; --line: #2c3440; --text: #e4e8ee; --muted: #9aa5b4;
+	--gold: #e0b44c; --accent: #4f8fd8; --ok: #49c26b; --warn: #e08a4c;
+	font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+header { padding: 22px 28px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: center; }
+header .logo { width: 44px; height: 44px; flex: none; }
+header h1 { font-size: 20px; margin: 0; letter-spacing: .01em; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 28px 60px; }
+.drop { border: 2px dashed var(--line); border-radius: 14px; padding: 34px; text-align: center; color: var(--muted); cursor: pointer; transition: .15s; background: var(--panel); }
+.drop.over, .drop:hover { border-color: var(--gold); color: var(--text); }
+.drop strong { color: var(--text); font-size: 16px; }
+.drop small { display: block; margin-top: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+section h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
+label { display: block; color: var(--muted); font-size: 12.5px; margin: 10px 0 4px; }
+input[type=text], textarea, select { width: 100%; background: #12161c; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font: inherit; }
+textarea { min-height: 96px; resize: vertical; font: 13.5px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.muted { color: var(--muted); font-size: 13px; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #2a3240; color: var(--muted); font-size: 12px; margin: 0 4px 4px 0; }
+.pill.gold { background: #3b3220; color: var(--gold); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+kbd { background: #2a3240; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+pre { background: #0f1217; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: auto; max-height: 460px; font-size: 12.5px; margin: 0; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+button { background: #2a3240; color: var(--text); border: 1px solid #3a4454; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+button:hover { border-color: var(--gold); }
+button.primary { background: var(--gold); color: #1b1608; border-color: var(--gold); font-weight: 600; }
+.check { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 14px; color: var(--text); }
+.note { border-left: 3px solid var(--gold); padding: 6px 10px; background: #1f2026; color: var(--muted); font-size: 13px; border-radius: 0 8px 8px 0; margin-top: 10px; }
+.warn { border-left-color: var(--warn); }
+.hidden { display: none; }
+.full { grid-column: 1 / -1; }
+.ok { color: var(--ok); }
+</style>
+</head>
+<body>
+<header>
+	<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1c222b" stroke="#e0b44c" stroke-width="6"/><g fill="#fff"><rect x="26" y="34" width="13" height="13" rx="3"/><rect x="44" y="34" width="13" height="13" rx="3"/><rect x="62" y="34" width="13" height="13" rx="3"/><rect x="26" y="52" width="13" height="13" rx="3"/><rect x="44" y="52" width="13" height="13" rx="3"/><rect x="62" y="52" width="13" height="13" rx="3" fill="#e0b44c"/></g></svg>
+	<div>
+		<h1>Vassal → Compagnon de wargame</h1>
+		<p>Lit un module Vassal (.vmod) sur votre ordinateur et en tire un fichier de jeu pour le plugin Stream Deck « Compagnon de wargame ». Rien n'est envoyé sur Internet.</p>
+	</div>
+</header>
+<main>
+	<div id="drop" class="drop" tabindex="0">
+		<strong>Déposez un module Vassal ici</strong> ou cliquez pour le choisir
+		<small>Fichiers .vmod (module) ou .vmdx (extension). Le module n'est pas modifié.</small>
+		<input id="file" type="file" accept=".vmod,.vmdx,.zip" hidden>
+	</div>
+	<div id="error" class="note warn hidden"></div>
+
+	<div id="result" class="grid hidden">
+		<section>
+			<h2>Module</h2>
+			<div id="summary"></div>
+		</section>
+		<section>
+			<h2>Fichier de jeu</h2>
+			<div class="row">
+				<div><label for="gname">Nom du jeu</label><input id="gname" type="text"></div>
+				<div><label for="gid">Identifiant (nom du fichier)</label><input id="gid" type="text"></div>
+			</div>
+			<div class="row">
+				<div>
+					<label for="lang">Noms des champs</label>
+					<select id="lang"><option value="fr">Français (camps, parCamp…)</option><option value="en">Anglais (sides, perSide…)</option></select>
+				</div>
+				<div>
+					<label for="phaseLevel">Phases prises dans</label>
+					<select id="phaseLevel"></select>
+				</div>
+			</div>
+			<label for="sides">Camps — un par ligne</label>
+			<textarea id="sides" rows="3"></textarea>
+		</section>
+
+		<section>
+			<h2>Séquence de tour</h2>
+			<label for="seqStart">Début du tour (phases communes)</label>
+			<textarea id="seqStart"></textarea>
+			<label for="seqPerSide">Pour chaque camp</label>
+			<textarea id="seqPerSide"></textarea>
+			<label for="seqEnd">Fin du tour</label>
+			<textarea id="seqEnd" rows="3"></textarea>
+			<p class="muted">Une phase par ligne. Le compteur de tour du module a été analysé ; corrigez librement.</p>
+		</section>
+
+		<section>
+			<h2>Compteurs</h2>
+			<p class="muted">Propriétés globales numériques du module (points de victoire, moral, renforts…). Cochez celles à suivre au Stream Deck.</p>
+			<div id="counters"></div>
+		</section>
+
+		<section class="full">
+			<h2>Aperçu du fichier</h2>
+			<pre id="json"></pre>
+			<div class="actions">
+				<button id="download" class="primary">Télécharger le fichier de jeu</button>
+				<button id="copy">Copier le JSON</button>
+				<span id="copied" class="muted"></span>
+			</div>
+			<div class="note">Déposez le fichier dans <b>Documents/Compagnon de wargame/jeux/</b> : le plugin le relit aussitôt et il apparaît dans les réglages des touches. Vous pouvez ensuite l'enrichir dans l'éditeur de jeu (tables de combat, batailles, programme).</div>
+		</section>
+
+		<section class="full">
+			<h2>Pour Vassal Deck : boutons et raccourcis du module</h2>
+			<p class="muted">Ce que la barre d'outils du module propose, avec ses raccourcis clavier et commandes nommées — utile pour les touches « Bouton Vassal » et « Commande » du plugin Vassal Deck.</p>
+			<div id="buttons"></div>
+		</section>
+	</div>
+</main>
+<script>
+"use strict";
+/* ------------------------------------------------------------------ */
+/*  Lecture d'une archive zip (module Vassal) sans bibliothèque          */
+/* ------------------------------------------------------------------ */
+async function readZip(buf) {
+	const dv = new DataView(buf);
+	let eocd = -1;
+	for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) {
+		if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+	}
+	if (eocd < 0) throw new Error("Ce fichier n'est pas une archive zip (un module Vassal en est une).");
+	const count = dv.getUint16(eocd + 10, true);
+	let p = dv.getUint32(eocd + 16, true);
+	const entries = {};
+	const dec = new TextDecoder();
+	for (let n = 0; n < count; n++) {
+		if (dv.getUint32(p, true) !== 0x02014b50) break;
+		const method = dv.getUint16(p + 10, true);
+		const csize = dv.getUint32(p + 20, true);
+		const nameLen = dv.getUint16(p + 28, true);
+		const extraLen = dv.getUint16(p + 30, true);
+		const commentLen = dv.getUint16(p + 32, true);
+		const local = dv.getUint32(p + 42, true);
+		const name = dec.decode(new Uint8Array(buf, p + 46, nameLen));
+		entries[name] = { method, csize, local };
+		p += 46 + nameLen + extraLen + commentLen;
+	}
+	return {
+		names: Object.keys(entries),
+		async text(name) {
+			const e = entries[name];
+			if (!e) return null;
+			const lnl = dv.getUint16(e.local + 26, true);
+			const lel = dv.getUint16(e.local + 28, true);
+			const data = new Uint8Array(buf, e.local + 30 + lnl + lel, e.csize);
+			if (e.method === 0) return new TextDecoder().decode(data);
+			if (e.method !== 8) throw new Error(`Compression ${e.method} non prise en charge pour ${name}`);
+			const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+			return await new Response(stream).text();
+		}
+	};
+}
+
+/* ------------------------------------------------------------------ */
+/*  Analyse du buildFile                                               */
+/* ------------------------------------------------------------------ */
+/** Éléments dont la classe se termine par l'un des noms (modules à classes personnalisées compris) */
+function els(doc, ...suffixes) {
+	return [...doc.getElementsByTagName("*")].filter((e) => suffixes.some((s) => e.tagName === s || e.tagName.endsWith("." + s)));
+}
+/** Liste Vassal « a,b\,c » (SequenceEncoder) */
+function splitList(s) {
+	const out = [];
+	let cur = "";
+	for (let i = 0; i < (s ?? "").length; i++) {
+		const c = s[i];
+		if (c === "\\" && i + 1 < s.length) { cur += s[++i]; continue; }
+		if (c === ",") { out.push(cur.trim()); cur = ""; continue; }
+		cur += c;
+	}
+	if (cur.trim()) out.push(cur.trim());
+	return out.filter(Boolean);
+}
+/** « 65,130 » → Ctrl+Shift+A ; « 0,0,NomCommande » → commande nommée */
+function hotkey(v) {
+	if (!v) return "";
+	const parts = v.split(",");
+	if (parts.length >= 3 && parts[2]) return `⌘ ${parts.slice(2).join(",")}`;
+	const code = Number(parts[0]);
+	const mod = Number(parts[1] || 0);
+	if (!code) return "";
+	const names = [];
+	if (mod & 128 || mod & 2) names.push("Ctrl");
+	if (mod & 256 || mod & 4) names.push("Cmd");
+	if (mod & 512 || mod & 8) names.push("Alt");
+	if (mod & 64 || mod & 1) names.push("Shift");
+	const KEYS = { 112: "F1", 113: "F2", 114: "F3", 115: "F4", 116: "F5", 117: "F6", 118: "F7", 119: "F8", 120: "F9", 121: "F10", 122: "F11", 123: "F12", 33: "PageUp", 34: "PageDown", 10: "Entrée", 27: "Échap", 32: "Espace", 127: "Suppr", 8: "Retour", 37: "←", 38: "↑", 39: "→", 40: "↓" };
+	names.push(KEYS[code] ?? String.fromCharCode(code));
+	return names.join("+");
+}
+
+function analyse(xml, meta) {
+	const doc = new DOMParser().parseFromString(xml, "application/xml");
+	if (doc.querySelector("parsererror")) throw new Error("Le buildFile du module est illisible.");
+	const root = doc.documentElement;
+	const m = {
+		name: root.getAttribute("name") || meta.name || "Module",
+		version: root.getAttribute("version") || meta.version || "",
+		sides: [], levels: [], dice: [], props: [], maps: [], setups: [], charts: [], docs: [], buttons: [], randomTables: []
+	};
+	// camps
+	for (const r of els(doc, "PlayerRoster")) for (const e of r.getElementsByTagName("entry")) if (e.textContent.trim()) m.sides.push(e.textContent.trim());
+	m.sides = [...new Set(m.sides)].filter((s) => !/^(solitaire|moderator|referee|observer|<observer>)$/i.test(s));
+	// compteur de tour : niveaux à plat, avec leur profondeur
+	for (const tt of els(doc, "TurnTracker")) {
+		const walk = (el, depth, parentIdx) => {
+			for (const c of el.children) {
+				const isList = c.tagName.endsWith("ListTurnLevel");
+				const isCounter = c.tagName.endsWith("CounterTurnLevel");
+				if (!isList && !isCounter && !c.tagName.endsWith("TurnLevel")) continue;
+				const lvl = {
+					tracker: tt.getAttribute("name") || "Tour",
+					name: c.getAttribute("property") || c.getAttribute("name") || "?",
+					type: isList ? "list" : isCounter ? "counter" : "other",
+					items: isList ? splitList(c.getAttribute("list")) : [],
+					start: Number(c.getAttribute("start") ?? 1),
+					depth, parent: parentIdx
+				};
+				m.levels.push(lvl);
+				walk(c, depth + 1, m.levels.length - 1);
+			}
+		};
+		walk(tt, 0, -1);
+	}
+	// dés
+	for (const d of els(doc, "DiceButton", "InternetDiceButton")) {
+		m.dice.push({ name: d.getAttribute("name") || d.getAttribute("text") || "Dés", dice: `${d.getAttribute("nDice") ?? 1}d${d.getAttribute("nSides") ?? 6}${Number(d.getAttribute("plus") || 0) ? (Number(d.getAttribute("plus")) > 0 ? "+" : "") + d.getAttribute("plus") : ""}`, key: hotkey(d.getAttribute("hotkey")) });
+	}
+	for (const d of els(doc, "SpecialDiceButton", "AnimatedDiceButton")) m.dice.push({ name: d.getAttribute("name") || "Dés", dice: "symboliques", key: hotkey(d.getAttribute("hotkey")) });
+	for (const d of els(doc, "RandomTextButton")) {
+		const faces = splitList(d.getAttribute("faces"));
+		m.randomTables.push({ name: d.getAttribute("name") || "Table", faces });
+	}
+	// propriétés globales
+	for (const p of els(doc, "GlobalProperty")) {
+		let scope = "";
+		for (let a = p.parentElement; a && a !== root; a = a.parentElement) {
+			const n = a.getAttribute("mapName") || a.getAttribute("name");
+			if (n && !a.tagName.endsWith("GlobalProperties")) { scope = n; break; }
+		}
+		m.props.push({
+			name: p.getAttribute("name") || "?", initial: p.getAttribute("initialValue") ?? "", numeric: p.getAttribute("isNumeric") === "true" || /^-?\d+$/.test(p.getAttribute("initialValue") ?? ""),
+			min: p.getAttribute("min"), max: p.getAttribute("max"), description: p.getAttribute("description") || "", scope
+		});
+	}
+	for (const mp of els(doc, "Map", "PrivateMap", "PlayerHand")) m.maps.push(mp.getAttribute("mapName") || "Carte");
+	for (const s of els(doc, "PredefinedSetup")) if (s.getAttribute("file")) m.setups.push(s.getAttribute("name"));
+	for (const c of els(doc, "Chart")) m.charts.push(c.getAttribute("chartName") || c.getAttribute("fileName") || "Tableau");
+	for (const h of els(doc, "HelpFile", "BrowserHelpFile", "BrowserPDFFile")) m.docs.push(h.getAttribute("title") || h.getAttribute("fileName") || "Aide");
+	// boutons de barre d'outils et raccourcis
+	const BTN = ["DiceButton", "SpecialDiceButton", "AnimatedDiceButton", "RandomTextButton", "TurnTracker", "GlobalKeyCommand", "MassKeyCommand", "DoActionButton", "MultiActionButton",
+		"ChartWindow", "Inventory", "NotesWindow", "PieceWindow", "ChangePropertyButton", "ToolbarMenu", "Map", "PlayerHand", "PrivateMap", "PlayerRoster", "MoveCameraButton"];
+	for (const b of els(doc, ...BTN)) {
+		const text = b.getAttribute("text") || b.getAttribute("buttonText") || b.getAttribute("buttonName") || b.getAttribute("name") || b.getAttribute("mapName") || "";
+		const key = hotkey(b.getAttribute("hotkey") || b.getAttribute("buttonHotkey") || b.getAttribute("buttonKeyStroke"));
+		const kind = b.tagName.split(".").pop();
+		if (!text && !key) continue;
+		if (kind === "Map" && b.getAttribute("launch") !== "true") continue;
+		m.buttons.push({ text, key, kind, tooltip: b.getAttribute("tooltip") || "" });
+	}
+	return m;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Séquence : quel niveau donne les phases, lequel les camps ?         */
+/* ------------------------------------------------------------------ */
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function sidesLevel(m) {
+	const sides = m.sides.map(norm);
+	return m.levels.findIndex((l) => l.type === "list" && l.items.length >= 2 &&
+		((sides.length && l.items.filter((i) => sides.includes(norm(i))).length >= Math.min(2, sides.length)) || /camp|side|player|joueur|nation|faction/i.test(l.name)));
+}
+function guessPhaseLevel(m) {
+	const s = sidesLevel(m);
+	const lists = m.levels.map((l, i) => ({ l, i })).filter(({ l, i }) => l.type === "list" && i !== s);
+	if (!lists.length) return -1;
+	return lists.sort((a, b) => b.l.depth - a.l.depth || b.l.items.length - a.l.items.length)[0].i;
+}
+const isAncestor = (m, a, b) => { for (let p = m.levels[b]?.parent; p !== undefined && p >= 0; p = m.levels[p].parent) if (p === a) return true; return false; };
+
+/* ------------------------------------------------------------------ */
+/*  Interface                                                          */
+/* ------------------------------------------------------------------ */
+const $ = (id) => document.getElementById(id);
+let M = null;
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "mon-jeu";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const lines = (id) => $(id).value.split("\n").map((s) => s.trim()).filter(Boolean);
+
+function fillSequence() {
+	const pi = Number($("phaseLevel").value);
+	const si = sidesLevel(M);
+	const phases = pi >= 0 ? M.levels[pi].items : [];
+	if (si >= 0 && pi >= 0 && isAncestor(M, si, pi)) {
+		$("seqStart").value = "";
+		$("seqPerSide").value = phases.join("\n");
+	} else if (M.sides.length && pi >= 0 && si < 0 && /camp|side|joueur|player/i.test(M.levels[pi].name)) {
+		$("seqStart").value = "";
+		$("seqPerSide").value = phases.join("\n");
+	} else {
+		$("seqStart").value = phases.join("\n");
+		$("seqPerSide").value = "";
+	}
+	$("seqEnd").value = "";
+}
+
+function show(m) {
+	M = m;
+	$("result").classList.remove("hidden");
+	const si = sidesLevel(m);
+	if (!m.sides.length && si >= 0) m.sides = m.levels[si].items.slice();
+	$("gname").value = m.name;
+	$("gid").value = slug(m.name);
+	$("sides").value = m.sides.join("\n");
+	// résumé
+	const pills = (arr, cls = "") => arr.length ? arr.map((x) => `<span class="pill ${cls}">${esc(x)}</span>`).join("") : `<span class="muted">aucun</span>`;
+	$("summary").innerHTML = `
+		<p><b>${esc(m.name)}</b> ${m.version ? `<span class="muted">version ${esc(m.version)}</span>` : ""}</p>
+		<label>Camps</label>${pills(m.sides, "gold")}
+		<label>Compteur de tour</label>${m.levels.length ? m.levels.map((l) => `<div style="margin-left:${l.depth * 14}px" class="muted">${l.type === "counter" ? "🔢" : "📋"} <b style="color:var(--text)">${esc(l.name)}</b> ${l.type === "counter" ? `à partir de ${l.start}` : esc(l.items.join(" · "))}</div>`).join("") : `<span class="muted">aucun</span>`}
+		<label>Dés</label>${pills(m.dice.map((d) => `${d.name} (${d.dice})`))}
+		<label>Cartes</label>${pills(m.maps)}
+		<label>Tableaux et aides</label>${pills([...m.charts, ...m.docs])}
+		<label>Scénarios prédéfinis</label>${pills(m.setups)}
+		${m.randomTables.length ? `<label>Tables aléatoires</label>${pills(m.randomTables.map((t) => `${t.name} (${t.faces.length})`))}` : ""}`;
+	// niveaux possibles pour les phases
+	const sel = $("phaseLevel");
+	sel.innerHTML = `<option value="-1">— aucun —</option>` + m.levels.map((l, i) => l.type === "list" ? `<option value="${i}">${esc(l.tracker)} › ${esc(l.name)} (${l.items.length})</option>` : "").join("");
+	sel.value = String(guessPhaseLevel(m));
+	fillSequence();
+	// compteurs : « PV_Normands » + « PV_Saxons » → un seul compteur « PV » par camp
+	const nums = m.props.filter((p) => p.numeric);
+	const sidesN = m.sides.map(norm);
+	if (sidesN.length >= 2) {
+		const groups = new Map();
+		for (const p of nums) {
+			const n = norm(p.name);
+			const side = sidesN.find((sd) => n.includes(sd));
+			if (!side) continue;
+			const base = n.replace(side, "").replace(/^[\s_\-.:]+|[\s_\-.:]+$/g, "");
+			if (!base) continue;
+			if (!groups.has(base)) groups.set(base, new Map());
+			groups.get(base).set(side, p);
+		}
+		for (const [base, bySide] of groups) {
+			if (bySide.size !== sidesN.length) continue;
+			const first = [...bySide.values()][0];
+			const label = first.name.replace(new RegExp(m.sides.find((sd) => norm(first.name).includes(norm(sd))), "i"), "").replace(/^[\s_\-.:]+|[\s_\-.:]+$/g, "") || base;
+			for (const p of bySide.values()) p.merged = true;
+			nums.unshift({ name: label, initial: first.initial, min: first.min, max: first.max, description: "", scope: "", perSide: true, mergedOf: [...bySide.values()].map((p) => p.name) });
+		}
+	}
+	M.counterRows = nums;
+	$("counters").innerHTML = nums.length ? `<table><tr><th></th><th>Propriété</th><th>Départ</th><th>Bornes</th><th>Par camp</th></tr>` + nums.map((p, i) => `
+		<tr><td><input type="checkbox" data-c="${i}" ${p.merged ? "" : "checked"}></td><td>${esc(p.name)}${p.scope ? ` <span class="muted">· ${esc(p.scope)}</span>` : ""}${p.mergedOf ? `<div class="muted">regroupe ${esc(p.mergedOf.join(" + "))}</div>` : p.description ? `<div class="muted">${esc(p.description)}</div>` : ""}</td>
+		<td class="num">${esc(p.initial)}</td><td class="muted">${p.min || p.max ? `${esc(p.min ?? "")}–${esc(p.max ?? "")}` : ""}</td>
+		<td><input type="checkbox" data-ps="${i}" ${p.perSide ? "checked" : ""}></td></tr>`).join("") + `</table>` : `<p class="muted">Aucune propriété numérique dans ce module.</p>`;
+	// boutons
+	$("buttons").innerHTML = m.buttons.length ? `<table><tr><th>Bouton</th><th>Type</th><th>Raccourci / commande</th></tr>` + m.buttons.map((b) => `<tr><td>${esc(b.text || b.tooltip)}</td><td class="muted">${esc(b.kind)}</td><td>${b.key ? `<kbd>${esc(b.key)}</kbd>` : ""}</td></tr>`).join("") + `</table>` : `<p class="muted">Aucun bouton détecté.</p>`;
+	document.querySelectorAll("#result input, #result textarea, #result select").forEach((e) => e.addEventListener("input", render));
+	$("phaseLevel").addEventListener("change", () => (fillSequence(), render()));
+	render();
+}
+
+/** Le fichier de jeu, avec les noms de champs documentés du Compagnon de wargame (README du plugin) */
+function build() {
+	const fr = $("lang").value === "fr";
+	const F = (f, e) => (fr ? f : e);
+	const game = {};
+	game.id = slug($("gid").value || $("gname").value);
+	game[F("nom", "name")] = $("gname").value.trim() || M.name;
+	const sides = lines("sides");
+	if (sides.length) game[F("camps", "sides")] = sides;
+	const seq = {};
+	const start = lines("seqStart"), per = lines("seqPerSide"), end = lines("seqEnd");
+	if (start.length) seq[F("debut", "start")] = start;
+	if (per.length) seq[F("parCamp", "perSide")] = per;
+	if (end.length) seq[F("fin", "end")] = end;
+	if (Object.keys(seq).length) game.sequence = seq;
+	const nums = M.counterRows ?? [];
+	const counters = {};
+	document.querySelectorAll("[data-c]").forEach((cb) => {
+		if (!cb.checked) return;
+		const p = nums[Number(cb.dataset.c)];
+		const perSide = document.querySelector(`[data-ps="${cb.dataset.c}"]`)?.checked;
+		let key = slug(p.name).replace(/-/g, "");
+		while (counters[key]) key += "2";
+		counters[key] = { [F("nom", "name")]: p.description || p.name, ...(perSide ? { [F("parCamp", "perSide")]: true } : {}) };
+	});
+	if (Object.keys(counters).length) game[F("compteurs", "counters")] = counters;
+	return game;
+}
+
+function render() {
+	if (!M) return;
+	$("json").textContent = JSON.stringify(build(), null, 2);
+}
+
+async function load(file) {
+	$("error").classList.add("hidden");
+	try {
+		const zip = await readZip(await file.arrayBuffer());
+		const bf = zip.names.find((n) => n === "buildFile.xml") || zip.names.find((n) => n === "buildFile");
+		if (!bf) throw new Error("Pas de buildFile dans cette archive : est-ce bien un module Vassal ?");
+		const meta = {};
+		const md = (await zip.text("moduledata")) || (await zip.text("extensiondata"));
+		if (md) {
+			const d = new DOMParser().parseFromString(md, "application/xml");
+			meta.name = d.querySelector("name")?.textContent;
+			meta.version = d.querySelector("version")?.textContent;
+		}
+		show(analyse(await zip.text(bf), meta));
+	} catch (err) {
+		$("error").textContent = err.message || String(err);
+		$("error").classList.remove("hidden");
+	}
+}
+
+const drop = $("drop");
+drop.addEventListener("click", () => $("file").click());
+drop.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && $("file").click());
+$("file").addEventListener("change", (e) => e.target.files[0] && load(e.target.files[0]));
+drop.addEventListener("dragover", (e) => (e.preventDefault(), drop.classList.add("over")));
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => {
+	e.preventDefault();
+	drop.classList.remove("over");
+	if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+});
+$("download").addEventListener("click", () => {
+	const game = build();
+	const blob = new Blob([JSON.stringify(game, null, 2) + "\n"], { type: "application/json" });
+	const a = document.createElement("a");
+	a.href = URL.createObjectURL(blob);
+	a.download = `${game.id}.json`;
+	a.click();
+	setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("copy").addEventListener("click", async () => {
+	try {
+		await navigator.clipboard.writeText($("json").textContent);
+		$("copied").textContent = "Copié.";
+	} catch {
+		$("copied").textContent = "Copie impossible : sélectionnez le texte à la main.";
+	}
+	setTimeout(() => ($("copied").textContent = ""), 2500);
+});
+</script>
+</body>
+</html>

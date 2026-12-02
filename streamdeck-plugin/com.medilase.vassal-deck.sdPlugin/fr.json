@@ -1,0 +1,91 @@
+{
+  "Name": "Vassal Deck",
+  "Description": "Pilotez Vassal, le moteur de wargames et de jeux de plateau, depuis votre Stream Deck : boutons du module, tour et phase, dés, propriétés, cartes, journal. Nécessite l'extension gratuite VassalDeck.vmdx (installable depuis les réglages d'une touche).",
+  "com.medilase.vassal-deck.button": {
+    "Name": "Bouton Vassal",
+    "Tooltip": "Appuie sur un bouton de la barre d'outils de Vassal (choisi, ou rempli automatiquement)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Parcourir les boutons du module",
+        "Push": "Appuyer sur le bouton",
+        "Touch": "Appuyer sur le bouton"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.turn": {
+    "Name": "Tour",
+    "Tooltip": "Affiche le tour et la phase ; phase suivante / précédente",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Phase suivante / précédente",
+        "Push": "Ouvrir la fenêtre du tour",
+        "Touch": "Ouvrir la fenêtre du tour"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.property": {
+    "Name": "Propriété",
+    "Tooltip": "Affiche et modifie une propriété globale (points de victoire, météo…)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajouter / retirer le pas",
+        "Push": "Comme la touche",
+        "Touch": "Comme la touche"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.dice": {
+    "Name": "Dés",
+    "Tooltip": "Lance un bouton de dés du module et affiche le résultat",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Choisir les dés",
+        "Push": "Lancer",
+        "Touch": "Lancer"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.command": {
+    "Name": "Commande",
+    "Tooltip": "Envoie une commande nommée ou un raccourci clavier au module",
+    "Encoder": {
+      "TriggerDescription": {
+        "Push": "Envoyer la commande",
+        "Touch": "Envoyer la commande"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.map": {
+    "Name": "Carte",
+    "Tooltip": "Zoom et défilement d'une carte",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Zoomer (ou défiler)",
+        "Push": "Zoom / horizontal / vertical",
+        "Touch": "Zoom / horizontal / vertical"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.game": {
+    "Name": "Partie",
+    "Tooltip": "Annuler, avancer, enregistrer, pages de boutons, notes",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "À gauche : annuler · à droite : avancer",
+        "Push": "Enregistrer la partie",
+        "Touch": "Enregistrer la partie"
+      }
+    }
+  },
+  "com.medilase.vassal-deck.log": {
+    "Name": "Journal",
+    "Tooltip": "Affiche les dernières lignes du journal de Vassal (jets, rapports)",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Faire défiler le journal",
+        "Push": "Revenir à la dernière ligne",
+        "Touch": "Revenir à la dernière ligne"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<VASSAL.launch.BasicModule VassalVersion="3.8.4" description="Module de test Vassal Deck" name="Test Vassal Deck" nextPieceSlotId="10" version="1.0">
+    <VASSAL.build.module.BasicCommandEncoder/>
+    <VASSAL.build.module.Documentation/>
+    <VASSAL.build.module.PlayerRoster buttonKeyStroke="" buttonText="Camps" buttonToolTip="Changer de camp">
+        <entry>Anglais</entry>
+        <entry>Français</entry>
+    </VASSAL.build.module.PlayerRoster>
+    <VASSAL.build.module.GlobalOptions autoReport="Always" centerOnMove="Use Preferences Setting" chatterHTMLSupport="Always" hotKeysOnClosedWindows="Always" inventoryForAll="Always" nonOwnerUnmaskable="Always" playerIdFormat="$PlayerName$" promptString="Opponents can unmask pieces" sendToLocationMoveTrails="Always" storeLeadingZeroIntegersAsStrings="false"/>
+    <VASSAL.build.module.Chatter/>
+    <VASSAL.build.module.KeyNamer/>
+    <VASSAL.build.module.DiceButton addToTotal="0" hotkey="" icon="" keepCount="1" keepDice="1" keepOption="&gt;" lockAdd="false" lockDice="false" lockPlus="false" lockSides="false" nDice="2" nSides="6" name="2d6" plus="0" prompt="false" reportFormat="** $name$ = $result$ *** &lt;$PlayerName$&gt;" reportTotal="false" sortDice="false" text="2d6" tooltip="Lancer 2d6"/>
+    <VASSAL.build.module.DiceButton addToTotal="0" hotkey="" icon="" keepCount="1" keepDice="1" keepOption="&gt;" lockAdd="false" lockDice="false" lockPlus="false" lockSides="false" nDice="1" nSides="10" name="d10" plus="0" prompt="false" reportFormat="** $name$ = $result$ *** &lt;$PlayerName$&gt;" reportTotal="false" sortDice="false" text="d10" tooltip="Lancer 1d10"/>
+    <VASSAL.build.module.properties.GlobalProperties>
+        <VASSAL.build.module.properties.GlobalProperty description="Points de victoire" initialValue="10" isNumeric="true" max="20" min="0" name="PV" wrap="false"/>
+        <VASSAL.build.module.properties.GlobalProperty description="Météo" initialValue="Beau" isNumeric="false" max="" min="" name="Meteo" wrap="false"/>
+    </VASSAL.build.module.properties.GlobalProperties>
+    <VASSAL.build.module.turn.TurnTracker buttonText="Tour" hotkey="" icon="" length="-1" lengthStyle="Maximum" name="Tour" nexthotkey="" prevhotkey="" reportFormat="&lt;$PlayerId$&gt; Tour : $newTurn$" turnFormat="Tour $level1$ – $level2$" tooltip="Tour de jeu">
+        <VASSAL.build.module.turn.CounterTurnLevel incr="1" loop="false" loopLimit="-1" name="Tour" property="Tour" start="1" turnFormat="$value$">
+            <VASSAL.build.module.turn.ListTurnLevel configFirst="false" configList="false" list="Mouvement,Tir,Mêlée,Ralliement" name="Phase" property="Phase" prompt="" turnFormat="$value$"/>
+        </VASSAL.build.module.turn.CounterTurnLevel>
+    </VASSAL.build.module.turn.TurnTracker>
+    <VASSAL.build.module.Map allowMultiple="false" backgroundcolor="255,255,255" buttonName="" changeFormat="$message$" color="255,0,0" createFormat="$pieceName$ créé" edgeHeight="0" edgeWidth="0" hideKey="" hotkey="" icon="" launch="false" mapName="Carte principale" markMoved="Never" markUnmovedHotkey="" markUnmovedIcon="" markUnmovedReport="" markUnmovedText="" markUnmovedTooltip="" moveKey="" moveToFormat="$pieceName$ → $location$" moveWithinFormat="$pieceName$ → $location$" showKey="" thickness="3">
+        <VASSAL.build.module.map.BoardPicker addColumnText="" addRowText="" boardPrompt="Plateau" slotHeight="125" slotScale="0.2" slotWidth="350" title="Plateaux">
+            <VASSAL.build.module.map.boardPicker.Board color="200,190,150" height="1400" image="" name="Plateau" reversible="false" width="2000"/>
+        </VASSAL.build.module.map.BoardPicker>
+        <VASSAL.build.module.map.StackMetrics bottom="-1" disabled="false" downKey="" exSepX="6" exSepY="18" top="1" unexSepX="8" unexSepY="16" upKey=""/>
+        <VASSAL.build.module.map.Zoomer inButtonText="" inIconName="/images/zoomIn.gif" inTooltip="Zoom +" outButtonText="" outIconName="/images/zoomOut.gif" outTooltip="Zoom −" pickButtonText="" pickIconName="/images/zoom.png" pickTooltip="Niveau de zoom" zoomInKey="" zoomLevels="0.25,0.5,0.75,1.0,1.5" zoomOutKey="" zoomPickKey="" zoomStart="4"/>
+        <VASSAL.build.module.map.ForwardToChatter/>
+        <VASSAL.build.module.map.MenuDisplayer/>
+        <VASSAL.build.module.map.MapCenterer/>
+        <VASSAL.build.module.map.StackExpander/>
+        <VASSAL.build.module.map.PieceMover/>
+        <VASSAL.build.module.map.KeyBufferer/>
+        <VASSAL.build.module.map.SelectionHighlighters/>
+        <VASSAL.build.module.map.HighlightLastMoved/>
+        <VASSAL.build.module.map.CounterDetailViewer/>
+        <VASSAL.build.module.map.Flare/>
+    </VASSAL.build.module.Map>
+    <VASSAL.build.module.PrototypesContainer/>
+    <testharness.AutoStart/>
+</VASSAL.launch.BasicModule>

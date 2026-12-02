@@ -1,0 +1,52 @@
+:root { color-scheme: dark; }
+html, body { margin: 0; padding: 0; background: #2d2d2d; color: #d8d8d8; font: 9pt -apple-system, "Segoe UI", system-ui, sans-serif; }
+body { padding: 6px 12px 12px 4px; }
+.status { display: flex; align-items: center; gap: 6px; margin: 2px 0 6px 0; padding: 5px 8px; border-radius: 4px; background: #3a2323; font-size: 8.5pt; }
+.status.on { background: #23382a; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: #d94f4f; flex: none; }
+.status.on .dot { background: #49c26b; }
+.help { color: #9a9a9a; margin: 2px 0 8px 0; line-height: 1.35; }
+.help.small { font-size: 8pt; }
+.row { display: flex; align-items: center; min-height: 26px; margin: 3px 0; }
+.row > label { flex: 0 0 96px; text-align: right; padding-right: 10px; color: #c8c8c8; }
+.row > .val { flex: 1 1 auto; display: flex; gap: 4px; align-items: center; min-width: 0; }
+input[type=text], input[type=number], select { flex: 1 1 auto; min-width: 0; height: 24px; box-sizing: border-box; background: #3d3d3d; color: #d8d8d8; border: 1px solid #4a4a4a; border-radius: 3px; padding: 0 6px; font: inherit; }
+input[type=number] { max-width: 90px; }
+input:focus, select:focus { outline: none; border-color: #6a8ad8; }
+input[type=color] { width: 40px; height: 24px; padding: 0; border: 1px solid #4a4a4a; background: #3d3d3d; border-radius: 3px; }
+input[type=range] { flex: 1 1 auto; }
+.check { display: flex; align-items: center; gap: 6px; }
+button { height: 24px; background: #4a4a4a; color: #e8e8e8; border: 1px solid #5a5a5a; border-radius: 3px; padding: 0 10px; font: inherit; cursor: pointer; }
+button:hover { background: #575757; }
+button.icon { padding: 0 7px; flex: none; }
+.sep { border-top: 1px solid #3f3f3f; margin: 10px 0 6px 0; padding-top: 4px; color: #8a8a8a; font-size: 8pt; text-transform: uppercase; letter-spacing: .05em; padding-left: 4px; }
+.note { color: #c9a35a; font-size: 8pt; padding-left: 106px; margin: -1px 0 4px 0; }
+details { margin-top: 14px; border-top: 1px solid #3f3f3f; padding-top: 6px; }
+summary { cursor: pointer; color: #b8b8b8; padding: 2px 4px; }
+.note.pro { color: #e0b44c; }
+textarea { flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: #3d3d3d; color: #d8d8d8; border: 1px solid #4a4a4a; border-radius: 3px; padding: 4px 6px; font: 8.5pt ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+textarea:focus { outline: none; border-color: #6a8ad8; }
+.capture { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.capture-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c8c8c8; }
+.capture button { flex: none; }
+.iconpick { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.iconprev { flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1f1f1f; display: flex; align-items: center; justify-content: center; }
+.iconprev svg { width: 20px; height: 20px; fill: #e8e8e8; }
+.iconname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c8c8c8; }
+.iconpick button { flex: none; }
+.iconpanel { margin: 2px 0 6px 106px; padding: 6px; background: #262626; border: 1px solid #3f3f3f; border-radius: 4px; }
+.iconpanel input[type=search] { width: 100%; height: 24px; box-sizing: border-box; background: #3d3d3d; color: #d8d8d8; border: 1px solid #4a4a4a; border-radius: 3px; padding: 0 6px; font: inherit; }
+.iconcats { display: flex; flex-wrap: wrap; gap: 3px; margin: 5px 0; }
+.iconcats .chip { height: 20px; padding: 0 6px; font-size: 8pt; border-radius: 10px; background: #383838; }
+.iconcats .chip.on { background: #4f6db8; border-color: #6a8ad8; }
+.icongrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 3px; max-height: 260px; overflow-y: auto; }
+.iconcell { height: 34px; padding: 3px; background: #333; border: 1px solid #444; display: flex; align-items: center; justify-content: center; }
+.iconcell svg { width: 26px; height: 26px; fill: #e8e8e8; }
+.iconcell:hover { background: #4a4a4a; }
+.iconcell.on { border-color: #6a8ad8; background: #3d4a66; }
+.iconpanel .note { padding-left: 0; margin: 4px 0 0 0; }
+button { white-space: nowrap; }
+
+.links { margin-top: 16px; border-top: 1px solid #3f3f3f; padding-top: 8px; }
+.links a { color: #8fb4ff; text-decoration: none; }
+.links a:hover { text-decoration: underline; }

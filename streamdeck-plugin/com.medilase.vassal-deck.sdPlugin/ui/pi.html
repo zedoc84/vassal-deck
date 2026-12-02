@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Vassal Deck</title>
+	<link rel="stylesheet" href="pi.css" />
+</head>
+<body>
+	<div id="status" class="status off"><span class="dot"></span><span class="txt" data-t="Connexion au plugin…">Connecting to the plugin…</span></div>
+	<p id="help" class="help"></p>
+	<form id="form" onsubmit="return false"></form>
+
+	<details id="install">
+		<summary data-t="Extension Vassal">Vassal extension</summary>
+		<p id="extState" class="help small"></p>
+		<div class="row">
+			<label></label>
+			<div class="val">
+				<button id="installExt" type="button" data-t="Installer dans Vassal">Install in Vassal</button>
+			</div>
+		</div>
+		<p class="help small" data-t="Copie VassalDeck.vmdx dans le dossier « plugins » de Vassal : il se charge alors avec tous les modules. Redémarrez Vassal ensuite. Un bouton Vassal Deck (pastille de couleur) apparaît à droite de la barre d'outils.">Copies VassalDeck.vmdx into Vassal's "plugins" folder: it then loads with every module. Restart Vassal afterwards. A Vassal Deck button (coloured dot) appears at the right of the toolbar.</p>
+	</details>
+
+	<details id="profiles">
+		<summary data-t="Profil prêt à l'emploi">Ready-made profile</summary>
+		<div class="row">
+			<label data-t="Ouvrir">Open</label>
+			<div class="val">
+				<button id="profMain" type="button">Vassal Deck</button>
+			</div>
+		</div>
+		<p class="help small" data-t="Affiche sur ce Stream Deck le profil « Vassal Deck » fourni avec le plugin : les touches du haut se remplissent avec les boutons du module, la dernière rangée donne le tour, les dés, le journal et l'annulation.">Shows the "Vassal Deck" profile bundled with the plugin on this Stream Deck: the top keys fill up with the module's buttons, the last row gives the turn, dice, log and undo.</p>
+	</details>
+
+	<details id="connection">
+		<summary data-t="Connexion Vassal">Vassal connection</summary>
+		<div class="row">
+			<label for="pairCode" data-t="Code">Code</label>
+			<div class="val">
+				<input id="pairCode" type="text" readonly value="…" />
+				<button id="newPairCode" type="button" data-t="Nouveau code">New code</button>
+			</div>
+		</div>
+		<p class="help small" data-t="Code d'appairage : saisissez-le une fois dans Vassal (bouton Vassal Deck de la barre d'outils, ou Préférences → Vassal Deck). Seul un Vassal qui le connaît peut piloter ce Stream Deck : les sites web sont refusés.">Pairing code: enter it once in Vassal (Vassal Deck toolbar button, or Preferences → Vassal Deck). Only a Vassal that knows it can drive this Stream Deck: websites are refused.</p>
+		<p id="rejected" class="note pro" hidden></p>
+		<div class="row">
+			<label for="port">Port</label>
+			<input id="port" type="number" min="1024" max="65535" value="3016" />
+			<button id="applyConn" type="button" data-t="Appliquer">Apply</button>
+		</div>
+		<p class="help small" data-t="Le port doit être identique à celui réglé dans Vassal (Préférences → Vassal Deck). Le réglage s'applique à tout le plugin.">The port must match the one set in Vassal (Preferences → Vassal Deck). This setting applies to the whole plugin.</p>
+	</details>
+
+	<p class="help small links"><a href="#" id="helpLink" data-t="Aide et documentation">Help and documentation</a> · <a href="#" id="issuesLink" data-t="Signaler un problème">Report a problem</a></p>
+
+	<script src="pi.js"></script>
+</body>
+</html>
