@@ -29,3 +29,5 @@ test/modal/build/
 test/modal/home/
 test/modal/shot-*.png
 test/modal/run.log
+marketing/photos/
+marketing/out-photos/

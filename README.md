@@ -21,7 +21,7 @@ Current version: **1.0.1**
 
 The plugin opens a small server on your own computer (`127.0.0.1:3016`). The VASSAL extension connects to it, draws the keys and runs the key presses. All the game logic lives in VASSAL; the plugin only relays. Nothing is sent over the internet.
 
-![Your module's toolbar on your keys](docs/gallery-1-toolbar.png)
+![Your module's toolbar on your keys](docs/gallery-2-pages.png)
 
 ### Install
 
@@ -54,7 +54,7 @@ A ready-made profile is included for every model (Stream Deck, Mini, XL, Neo, St
 
 **Automatic buttons.** A *Vassal button* key in *Automatic* mode takes the next button of the module's toolbar, in order (top to bottom, left to right on the Stream Deck). The bundled profiles fill the Stream Deck by themselves whatever the module; a **Game › Next page** key shows the rest. Module buttons come first, VASSAL's own buttons (undo, server…) after; buttons kept in a toolbar menu are listed one by one.
 
-![Your game at a glance](docs/gallery-2-glance.png)
+![Your game at a glance](docs/gallery-1-table.png)
 
 ### Everything goes through VASSAL
 
@@ -190,7 +190,7 @@ python3 pi-test.py                           # property inspector in Chrome
 | `streamdeck-plugin/com.medilase.vassal-deck.sdPlugin/ui/` | Property inspector (English / French) |
 | `companion/vassal-vers-compagnon.html` | Tool: VASSAL module → Wargame Companion game file |
 | `test/demo/` | Demo module with original artwork ("Battle of the Ford") used for the screenshots |
-| `marketing/make-marketing.py` | Builds the Marketplace images from real screenshots |
+| `marketing/make-marketing-photos.py` | Builds the Marketplace images from photos of a real Stream Deck + |
 
 ## License
 
