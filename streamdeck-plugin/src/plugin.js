@@ -23,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PROTOCOL = 2;
-const PLUGIN_VERSION = "1.0.0";
+const PLUGIN_VERSION = "1.0.1";
 /** Délai pour s'authentifier après l'ouverture de la connexion */
 const AUTH_TIMEOUT = 5000;
 /** Après 10 refus en une minute depuis une même origine, cette origine est bloquée une minute

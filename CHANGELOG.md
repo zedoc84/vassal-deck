@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-10
+
+- Fix: the pairing code could not be typed when the Vassal Deck settings window opened while a VASSAL window such as "Set your username and password" or the start wizard was open. The settings window is no longer blocked by VASSAL's dialogs, opens only once they are closed, and puts the cursor in the code field.
+
 ## 1.0.0 — 2026-12
 
 First release.

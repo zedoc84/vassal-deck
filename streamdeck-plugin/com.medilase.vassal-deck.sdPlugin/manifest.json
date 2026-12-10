@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "Vassal Deck",
-	"Version": "1.0.0.0",
+	"Version": "1.0.1.0",
 	"Author": "Medilase",
 	"URL": "https://github.com/zedoc84/vassal-deck",
 	"Description": "Drive Vassal, the wargame and board game engine, from your Stream Deck: module buttons, turn and phase, dice, properties, maps, log. Requires the free VassalDeck.vmdx extension (installable from any key's settings).",

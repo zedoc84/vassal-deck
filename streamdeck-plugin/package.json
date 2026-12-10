@@ -1,6 +1,6 @@
 {
   "name": "vassal-deck-streamdeck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Plugin Stream Deck Vassal Deck : pilote Vassal (moteur de wargames) depuis un Stream Deck",
   "scripts": {
     "build": "rollup -c",

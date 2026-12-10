@@ -43,7 +43,7 @@ import VASSAL.tools.ArchiveWriter;
  * normales de Vassal (jets de dés, tour suivant, propriétés…), qui passent par le journal comme un clic.
  */
 public class VassalDeck extends Plugin implements GameComponent {
-  public static final String VERSION = "1.0.0";
+  public static final String VERSION = "1.0.1";
   static final String PREF_CODE = "vassalDeckPairCode";
   static final String PREF_PORT = "vassalDeckPort";
 
@@ -53,6 +53,7 @@ public class VassalDeck extends Plugin implements GameComponent {
   private IntConfigurer portPref;
   private boolean askedForCode;
   private JDialog dialog;
+  private JTextField codeField;
   private JLabel dialogStatus;
 
   @Override
@@ -163,10 +164,12 @@ public class VassalDeck extends Plugin implements GameComponent {
   /* ------------------------------------------------------------------ */
   /*  Fenêtre de réglage                                                 */
   /* ------------------------------------------------------------------ */
-  /** La fenêtre de Vassal s'affiche après le chargement du module : on attend qu'elle soit visible (30 s au plus) */
+  /** La fenêtre de Vassal s'affiche après le chargement du module : on attend qu'elle soit visible (30 s au plus),
+   *  puis que les fenêtres modales de Vassal (assistant de démarrage, nom et mot de passe…) soient fermées (10 min au plus).
+   *  Ouverte par-dessus une fenêtre modale, la fenêtre Vassal Deck ne recevait ni clic ni frappe (bogue de la 1.0.0). */
   private void openDialogWhenShown(int tries) {
     final java.awt.Window w = GameModule.getGameModule().getPlayerWindow();
-    if ((w == null || !w.isShowing()) && tries < 30) {
+    if (((w == null || !w.isShowing()) && tries < 30) || (modalShowing() && tries < 600)) {
       final javax.swing.Timer t = new javax.swing.Timer(1000, e -> openDialogWhenShown(tries + 1));
       t.setRepeats(false);
       t.start();
@@ -178,6 +181,20 @@ public class VassalDeck extends Plugin implements GameComponent {
     });
   }
 
+  /** Une fenêtre modale (autre que la nôtre) est-elle ouverte dans Vassal ? */
+  private boolean modalShowing() {
+    for (java.awt.Window w : java.awt.Window.getWindows()) {
+      if (w != dialog && w instanceof java.awt.Dialog && w.isShowing() && ((java.awt.Dialog) w).isModal()) return true;
+    }
+    return false;
+  }
+
+  private void focusCode() {
+    SwingUtilities.invokeLater(() -> {
+      if (codeField != null && codeField.getText().trim().isEmpty()) codeField.requestFocusInWindow();
+    });
+  }
+
   private void openDialog() {
     if (deck == null) return;
     if (deck.bridge.status() == Bridge.Status.REPLACED) {
@@ -186,10 +203,13 @@ public class VassalDeck extends Plugin implements GameComponent {
     if (dialog != null) {
       dialog.setVisible(true);
       dialog.toFront();
+      focusCode();
       return;
     }
     final GameModule g = GameModule.getGameModule();
     dialog = new JDialog(g.getPlayerWindow(), T.t("Réglages Vassal Deck"), false);
+    // jamais bloquée par une fenêtre modale de Vassal : on doit pouvoir saisir le code même si l'une d'elles est ouverte
+    dialog.setModalExclusionType(java.awt.Dialog.ModalExclusionType.APPLICATION_EXCLUDE);
     final JPanel form = new JPanel(new GridBagLayout());
     form.setBorder(BorderFactory.createEmptyBorder(12, 12, 6, 12));
     final GridBagConstraints c = new GridBagConstraints();
@@ -197,6 +217,7 @@ public class VassalDeck extends Plugin implements GameComponent {
     c.anchor = GridBagConstraints.WEST;
 
     final JTextField code = new JTextField(codePref.getValueString(), 14);
+    codeField = code;
     final JSpinner port = new JSpinner(new SpinnerNumberModel(portValue(), 1024, 65535, 1));
     port.setEditor(new JSpinner.NumberEditor(port, "#"));
     dialogStatus = new JLabel();
@@ -251,6 +272,7 @@ public class VassalDeck extends Plugin implements GameComponent {
     dialog.pack();
     dialog.setLocationRelativeTo(g.getPlayerWindow());
     dialog.setVisible(true);
+    focusCode();
   }
 
   /** Pastille de couleur pour le bouton d'état */

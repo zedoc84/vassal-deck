@@ -1,0 +1,19 @@
+Vassal Deck lets you play VASSAL wargames and board games from your Stream Deck. Your module's own toolbar buttons fill your keys automatically, with live turn and phase, dice results, victory points and log. Works with any VASSAL module, for free.
+
+Roll the module's dice, move to the next phase or adjust victory points with one press. Every action goes through VASSAL exactly like a click, so it is saved, replayed and shared in online games.
+
+Actions
+• Vassal button: any toolbar button of the module, with its own icon and name. Automatic mode fills your keys in toolbar order
+• Turn: next phase on press, previous phase on long press, live turn display
+• Dice: rolls the module's dice and shows the result
+• Property: shows or changes any global property (victory points, weather…)
+• Command, Map, Game and Log: named commands, zoom and scroll, undo, save, notes, chat log
+• Dials on Stream Deck + and Stream Deck + XL
+• Ready-made profiles for Stream Deck, Mini, XL, Neo, Stream Deck +, + XL and Mobile
+
+Requirements
+• VASSAL 3.7 or later
+• The free Vassal Deck extension for VASSAL, included with the plugin and installed in one click from any key's settings
+• Stream Deck 6.9 or later, macOS 12 or later, or Windows 10 or later
+
+Local only: no data collected. Free and open source (MIT), not affiliated with the VASSAL team. Made with the help of AI (Claude) for the code, texts and image layouts; designed, tested and maintained by the maker.

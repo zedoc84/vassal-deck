@@ -15,7 +15,7 @@ Vassal Deck is free and open source (MIT). It is an independent project, not aff
 | Stream Deck plugin **Vassal Deck** (`com.medilase.vassal-deck`) | Elgato Marketplace, or `com.medilase.vassal-deck.streamDeckPlugin` on the [Releases](https://github.com/zedoc84/vassal-deck/releases) page | on the computer the Stream Deck is plugged into |
 | VASSAL extension `VassalDeck.vmdx` | bundled with the plugin (one-click install), or on the Releases page | VASSAL's `plugins` folder: it loads with every module |
 
-Current version: **1.0.0**
+Current version: **1.0.1**
 
 ### How it works
 
@@ -94,7 +94,7 @@ Vassal Deck est gratuit et libre (MIT). C'est un projet indépendant, sans lien 
 | Plugin Stream Deck **Vassal Deck** (`com.medilase.vassal-deck`) | Elgato Marketplace, ou `com.medilase.vassal-deck.streamDeckPlugin` sur la page [Releases](https://github.com/zedoc84/vassal-deck/releases) | sur l'ordinateur où le Stream Deck est branché |
 | Extension VASSAL `VassalDeck.vmdx` | fournie avec le plugin (installation en un clic), ou sur la page Releases | dossier `plugins` de VASSAL : elle se charge avec tous les modules |
 
-Version actuelle : **1.0.0**
+Version actuelle : **1.0.1**
 
 ### Principe
 

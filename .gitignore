@@ -25,3 +25,7 @@ test/mock*.log
 .DS_Store
 test/demo/build/
 test/demo/*_s.png
+test/modal/build/
+test/modal/home/
+test/modal/shot-*.png
+test/modal/run.log
