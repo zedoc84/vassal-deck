@@ -31,3 +31,4 @@ test/modal/shot-*.png
 test/modal/run.log
 marketing/photos/
 marketing/out-photos/
+__pycache__/
