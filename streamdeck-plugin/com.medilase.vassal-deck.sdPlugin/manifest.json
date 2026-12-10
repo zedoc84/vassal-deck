@@ -13,7 +13,7 @@
 	"PropertyInspectorPath": "ui/pi.html",
 	"SDKVersion": 3,
 	"Software": {
-		"MinimumVersion": "6.9"
+		"MinimumVersion": "7.1"
 	},
 	"OS": [
 		{
@@ -26,7 +26,7 @@
 		}
 	],
 	"Nodejs": {
-		"Version": "20"
+		"Version": "24"
 	},
 	"Actions": [
 		{

@@ -70,7 +70,7 @@ Each action does exactly what a click would do: rolls, turn changes, property ch
 
 ### Requirements and known limits
 
-- VASSAL 3.7 or later (tested with 3.7.24 and 3.8.4), Stream Deck app 6.9 or later, macOS 12+ or Windows 10+.
+- VASSAL 3.7 or later (tested with 3.7.24 and 3.8.4), Stream Deck app 7.1 or later, macOS 12+ or Windows 10+.
 - VASSAL 4, in preparation, will change architecture: the extension will have to be rewritten.
 - A few VASSAL features are reached by reflection (next turn, turn text, undo): a future VASSAL version could rename them; the key then shows an alert instead of failing silently.
 - A named command reaches the module's components (buttons, global key commands, windows), not the pieces directly: use one of the module's global key commands.
@@ -145,7 +145,7 @@ Chaque action fait exactement ce que ferait un clic : jets de dés, tour suivant
 
 ### Configuration requise et limites connues
 
-- VASSAL 3.7 ou plus récent (testé avec 3.7.24 et 3.8.4), application Stream Deck 6.9 ou plus récente, macOS 12+ ou Windows 10+.
+- VASSAL 3.7 ou plus récent (testé avec 3.7.24 et 3.8.4), application Stream Deck 7.1 ou plus récente, macOS 12+ ou Windows 10+.
 - VASSAL 4, en préparation, changera d'architecture : l'extension devra être réécrite.
 - Quelques fonctions de VASSAL sont atteintes par réflexion (tour suivant, texte du tour, annuler) : une future version de VASSAL pourrait les renommer ; la touche montre alors une alerte au lieu d'échouer en silence.
 - Une commande nommée atteint les composants du module (boutons, commandes globales, fenêtres), pas directement les pions : passez par une commande globale du module.

@@ -14,6 +14,6 @@ Actions
 Requirements
 • VASSAL 3.7 or later
 • The free Vassal Deck extension for VASSAL, included with the plugin and installed in one click from any key's settings
-• Stream Deck 6.9 or later, macOS 12 or later, or Windows 10 or later
+• Stream Deck 7.1 or later, macOS 12 or later, or Windows 10 or later
 
 Local only: no data collected. Free and open source (MIT), not affiliated with the VASSAL team. Made with the help of AI (Claude) for the code, texts and image layouts; designed, tested and maintained by the maker.
